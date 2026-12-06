@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     name: Lint, Typecheck, Contract & Test Matrix
@@ -24,9 +27,12 @@ jobs:
         with:
           node-version: 20
           cache: 'pnpm'
+          cache-dependency-path: |
+            api/pnpm-lock.yaml
+            web/pnpm-lock.yaml
 
       - name: Install Dependencies
-        run: pnpm install --frozen-lockfile
+        run: cd api && pnpm install --frozen-lockfile && cd ../web && pnpm install --frozen-lockfile
 
       - name: Secret Leak Scanner
         run: |
