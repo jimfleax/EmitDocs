@@ -666,11 +666,23 @@ export async function createTemplate(input: CreateTemplateInput): Promise<Create
   }
 
   if (thumbnailUrl) {
-    const isCloudinary =
-      thumbnailUrl.includes('res.cloudinary.com') ||
-      (process.env.CLOUDINARY_CLOUD_NAME && thumbnailUrl.includes(process.env.CLOUDINARY_CLOUD_NAME));
-    const isOwnerScoped = thumbnailUrl.includes(`/templates/${ownerId}/`);
-    if (!isCloudinary || !isOwnerScoped) {
+    let parsedThumbnailUrl: URL;
+    try {
+      parsedThumbnailUrl = new URL(thumbnailUrl);
+    } catch {
+      throw new TemplateValidationError(
+        'thumbnailUrl must be a Cloudinary URL scoped to the owner',
+        'INVALID_THUMBNAIL_URL'
+      );
+    }
+
+    const cloudName = process.env.CLOUDINARY_CLOUD_NAME?.trim();
+    const isValidProtocol = parsedThumbnailUrl.protocol === 'https:';
+    const isValidHost = parsedThumbnailUrl.hostname === 'res.cloudinary.com';
+    const isValidCloudName = !cloudName || parsedThumbnailUrl.pathname.startsWith(`/${cloudName}/`);
+    const isOwnerScoped = parsedThumbnailUrl.pathname.includes(`/templates/${ownerId}/`);
+
+    if (!isValidProtocol || !isValidHost || !isValidCloudName || !isOwnerScoped) {
       throw new TemplateValidationError(
         'thumbnailUrl must be a Cloudinary URL scoped to the owner',
         'INVALID_THUMBNAIL_URL'
