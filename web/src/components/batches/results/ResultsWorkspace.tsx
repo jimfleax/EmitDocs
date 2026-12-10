@@ -442,13 +442,9 @@ export function ResultsWorkspace({ batchId }: ResultsWorkspaceProps) {
       <h1 className="text-xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
         {batch?.name || "Results & Delivery"}
       </h1>
-      {isExpired ? (
+      {isExpired && (
         <Badge variant="error" size="md" shape="pill" mono>
           Expired
-        </Badge>
-      ) : (
-        <Badge variant="success" size="md" shape="pill" mono>
-          Approved Snapshot
         </Badge>
       )}
       <ExpiryCountdownBadge
@@ -644,14 +640,9 @@ export function ResultsWorkspace({ batchId }: ResultsWorkspaceProps) {
                 <ShareNetwork className="w-5 h-5" weight="bold" />
               </div>
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                    Self-Service Certificate Claim Portal
-                  </h3>
-                  <Badge variant="primary" size="sm">
-                    Online Distribution
-                  </Badge>
-                </div>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  Self-Service Certificate Claim Portal
+                </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 max-w-xl">
                   Share certificates directly with recipients via a public claim
                   link. Issue CSPRNG tokens or verify with existing IDs, enforce

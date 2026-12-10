@@ -9,7 +9,6 @@ import { useState, useRef } from "react";
 import type { ChangeEvent, DragEvent, FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { UploadSimple, FilePdf, CloudArrowUp } from "@phosphor-icons/react";
-import { Badge } from "@/components/ui/Badge";
 import { Alert } from "@/components/ui/Alert";
 import { Spinner } from "@/components/ui/Spinner";
 import { toast } from "@/components/ui/toast";
@@ -383,15 +382,6 @@ export function PdfUploadDropzone() {
                   >
                     {file.name}
                   </p>
-                  <Badge
-                    variant="success"
-                    size="sm"
-                    shape="pill"
-                    dot
-                    className="shrink-0"
-                  >
-                    Ready
-                  </Badge>
                 </div>
                 <p className="text-xs text-slate-500 font-medium mt-0.5">
                   {(file.size / 1024 / 1024).toFixed(2)} MB · PDF Document

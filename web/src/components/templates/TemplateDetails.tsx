@@ -260,9 +260,6 @@ export function TemplateDetails({ templateId }: { templateId: string }) {
                     </p>
                     <p className="text-[10px] text-slate-400">PDF Template</p>
                   </div>
-                  <Badge variant="success" size="sm" shape="pill" dot>
-                    Ready
-                  </Badge>
                 </div>
               )}
             </div>
@@ -334,9 +331,6 @@ export function TemplateDetails({ templateId }: { templateId: string }) {
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Badge variant="success" size="sm" shape="pill">
-                          v{ver.version}
-                        </Badge>
                         <Link
                           to="/app/templates/$templateId/versions/$versionId"
                           params={{
@@ -357,16 +351,9 @@ export function TemplateDetails({ templateId }: { templateId: string }) {
             {/* Batches Associated with this Template */}
             <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-bold text-slate-900">
-                    Batches Using This Template
-                  </h3>
-                  {!batchesError && batches.length > 0 && (
-                    <Badge variant="neutral" size="sm" shape="pill">
-                      {batches.length}
-                    </Badge>
-                  )}
-                </div>
+                <h3 className="text-sm font-bold text-slate-900">
+                  Batches Using This Template
+                </h3>
                 {isMapped && (
                   <Link
                     to="/app/batches/new"

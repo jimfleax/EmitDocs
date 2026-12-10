@@ -117,9 +117,6 @@ export function CredentialModeSelector({
                   Imported Credentials
                 </h4>
               </div>
-              <Badge variant="neutral" size="sm" shape="pill">
-                Custom Mapping
-              </Badge>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               Map participant identifiers from your approved batch list (e.g.,

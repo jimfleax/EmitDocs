@@ -16,7 +16,6 @@ import {
   ArrowLeft,
 } from "@phosphor-icons/react";
 import { PageShell } from "@/components/layout/PageShell";
-import { Badge } from "@/components/ui/Badge";
 import { Alert } from "@/components/ui/Alert";
 import { toast } from "@/components/ui/toast";
 import { ApprovalCountsSummary } from "./ApprovalCountsSummary";
@@ -178,9 +177,6 @@ export function ApprovalWorkspace({ batchId }: ApprovalWorkspaceProps) {
       <h1 className="text-xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
         {preflight?.batch.name || "Approve Batch"}
       </h1>
-      <Badge variant="primary" size="md" shape="pill" mono>
-        Approval Stage
-      </Badge>
     </div>
   );
 
@@ -224,14 +220,6 @@ export function ApprovalWorkspace({ batchId }: ApprovalWorkspaceProps) {
                   This batch is locked and protected against mutation.
                 </p>
               </div>
-              <Badge
-                variant="success"
-                size="md"
-                shape="pill"
-                className="ml-auto"
-              >
-                Status: Ready
-              </Badge>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/50 border border-slate-200/80 dark:border-slate-800/80 mb-6">

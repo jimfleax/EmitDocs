@@ -147,9 +147,9 @@ export function GenerationProgressCard({
                 / {total.toLocaleString()}
               </span>
             </span>
-            <Badge variant="neutral" size="sm" mono>
+            <span className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">
               {percent}%
-            </Badge>
+            </span>
           </div>
         </div>
 
@@ -233,13 +233,6 @@ export function GenerationProgressCard({
             >
               {warningsCount.toLocaleString()}
             </span>
-            <Badge
-              variant={warningsCount > 0 ? "warning" : "neutral"}
-              size="sm"
-              shape="pill"
-            >
-              {warningsCount > 0 ? "Flagged" : "None"}
-            </Badge>
           </div>
         </div>
       </div>

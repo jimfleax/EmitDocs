@@ -15,7 +15,6 @@ import {
   FileXls,
 } from "@phosphor-icons/react";
 import { PageShell } from "@/components/layout/PageShell";
-import { Badge } from "@/components/ui/Badge";
 import { Alert } from "@/components/ui/Alert";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Spinner } from "@/components/ui/Spinner";
@@ -468,18 +467,7 @@ export function BatchImportWorkspace({ batchId }: BatchImportWorkspaceProps) {
 
   return (
     <PageShell
-      title={
-        batch ? (
-          <span className="flex items-center gap-2.5">
-            {batch.name}
-            <Badge variant="neutral" size="sm" shape="rounded" mono>
-              {batch.status}
-            </Badge>
-          </span>
-        ) : (
-          "Batch Import"
-        )
-      }
+      title={batch ? batch.name : "Batch Import"}
       subtitle={
         batch ? (
           <span>
@@ -609,25 +597,21 @@ export function BatchImportWorkspace({ batchId }: BatchImportWorkspaceProps) {
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <p className="text-xs font-bold text-slate-900 truncate">
-                          {uploadedFileMeta.name}
-                        </p>
-                        <Badge variant="primary" size="sm" shape="pill" dot>
-                          Currently Loaded
-                        </Badge>
-                        {uploadedFileMeta.worksheet && (
-                          <Badge variant="neutral" size="sm" shape="pill">
-                            Sheet: {uploadedFileMeta.worksheet}
-                          </Badge>
-                        )}
-                      </div>
+                      <p className="text-xs font-bold text-slate-900 truncate">
+                        {uploadedFileMeta.name}
+                      </p>
                       <p className="text-[11px] text-slate-500 mt-0.5 flex items-center gap-2 font-medium">
                         <span>{formatFileSize(uploadedFileMeta.size)}</span>
                         <span className="text-slate-300">•</span>
                         <span className="text-blue-700 font-semibold">
                           {uploadedFileMeta.rowCount?.toLocaleString()} rows
                         </span>
+                        {uploadedFileMeta.worksheet && (
+                          <>
+                            <span className="text-slate-300">•</span>
+                            <span>Sheet: {uploadedFileMeta.worksheet}</span>
+                          </>
+                        )}
                       </p>
                     </div>
                   </div>
@@ -665,20 +649,16 @@ export function BatchImportWorkspace({ batchId }: BatchImportWorkspaceProps) {
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <p className="text-sm font-bold text-slate-900 truncate">
-                          {uploadedFileMeta.name}
-                        </p>
-                        <Badge variant="success" size="sm" shape="pill" dot>
-                          File Ready
-                        </Badge>
-                        {uploadedFileMeta.worksheet && (
-                          <Badge variant="primary" size="sm" shape="pill">
-                            Sheet: {uploadedFileMeta.worksheet}
-                          </Badge>
-                        )}
-                      </div>
+                      <p className="text-sm font-bold text-slate-900 truncate">
+                        {uploadedFileMeta.name}
+                      </p>
                       <p className="text-xs text-slate-500 mt-1 flex items-center gap-2 flex-wrap font-medium">
+                        {uploadedFileMeta.worksheet && (
+                          <>
+                            <span>Sheet: {uploadedFileMeta.worksheet}</span>
+                            <span className="text-slate-300">•</span>
+                          </>
+                        )}
                         <span>{formatFileSize(uploadedFileMeta.size)}</span>
                         <span className="text-slate-300">•</span>
                         <span className="text-blue-700 font-semibold">
@@ -767,9 +747,6 @@ export function BatchImportWorkspace({ batchId }: BatchImportWorkspaceProps) {
                       {uploadProgress.totalRows.toLocaleString()} rows
                     </p>
                   </div>
-                  <Badge variant="primary" size="sm" shape="pill" dot>
-                    Ingesting
-                  </Badge>
                 </div>
               )}
 

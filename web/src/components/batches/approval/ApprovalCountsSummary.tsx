@@ -11,7 +11,6 @@ import {
   WarningCircle,
   Users,
 } from "@phosphor-icons/react";
-import { Badge } from "@/components/ui/Badge";
 
 interface ApprovalCountsSummaryProps {
   totalRows: number;
@@ -50,9 +49,6 @@ export function ApprovalCountsSummary({
           <span className="text-2xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
             {totalRows.toLocaleString()}
           </span>
-          <Badge variant="neutral" size="sm" mono>
-            Rows
-          </Badge>
         </div>
       </div>
 
@@ -68,9 +64,6 @@ export function ApprovalCountsSummary({
           <span className="text-2xl font-black text-emerald-700 dark:text-emerald-300 tracking-tight">
             {validRows.toLocaleString()}
           </span>
-          <Badge variant="success" size="sm" shape="pill">
-            Ready to Seal
-          </Badge>
         </div>
       </div>
 
@@ -86,15 +79,6 @@ export function ApprovalCountsSummary({
           <span className="text-2xl font-black text-amber-700 dark:text-amber-300 tracking-tight">
             {invalidRows.toLocaleString()}
           </span>
-          {invalidRows > 0 ? (
-            <Badge variant="warning" size="sm" shape="pill">
-              Will Be Skipped
-            </Badge>
-          ) : (
-            <Badge variant="neutral" size="sm" shape="pill">
-              None
-            </Badge>
-          )}
         </div>
       </div>
 
@@ -110,15 +94,6 @@ export function ApprovalCountsSummary({
           <span className="text-2xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
             {duplicateRows.toLocaleString()}
           </span>
-          {duplicateRows > 0 ? (
-            <Badge variant="primary" size="sm" mono>
-              Flagged
-            </Badge>
-          ) : (
-            <Badge variant="neutral" size="sm" shape="pill">
-              Clean
-            </Badge>
-          )}
         </div>
       </div>
     </div>

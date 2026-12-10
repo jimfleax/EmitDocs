@@ -12,7 +12,6 @@ import { PageShell } from "@/components/layout/PageShell";
 import { Alert } from "@/components/ui/Alert";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Spinner } from "@/components/ui/Spinner";
-import { Badge } from "@/components/ui/Badge";
 import { toast } from "@/components/ui/toast";
 import {
   Select,
@@ -269,14 +268,6 @@ export function NewBatchForm({ initialTemplateId }: NewBatchFormProps = {}) {
       isLoading={isLoadingTemplates}
       skeleton={<NewBatchFormSkeleton />}
       loadingTitle="Loading mapped templates..."
-      actions={
-        <div className="flex items-center gap-2">
-          <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
-            Step 1 of 4: Setup Batch
-          </span>
-        </div>
-      }
     >
       {error && (
         <Alert variant="error" className="mb-6">
@@ -317,7 +308,7 @@ export function NewBatchForm({ initialTemplateId }: NewBatchFormProps = {}) {
               </div>
             </div>
             <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-slate-400 font-medium">
-              <span className="text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">
+              <span className="text-blue-600 font-bold">
                 1. Setup
               </span>
               <span className="text-slate-300">→</span>
@@ -372,21 +363,17 @@ export function NewBatchForm({ initialTemplateId }: NewBatchFormProps = {}) {
                         )}
                       </span>
                     </p>
-                    <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
-                      <Badge variant="primary" size="sm" shape="pill" mono>
-                        v
-                        {typeof selectedTemplate.currentVersionId === "object"
-                          ? selectedTemplate.currentVersionId?.version
-                          : 1}
-                      </Badge>
-                      <Badge variant="success" size="sm" shape="pill">
-                        {getMappedFieldsCount(selectedTemplate)}{" "}
-                        {getMappedFieldsCount(selectedTemplate) === 1
-                          ? "field"
-                          : "fields"}{" "}
-                        mapped
-                      </Badge>
-                    </div>
+                    <p className="text-[11px] text-slate-500 mt-1 font-medium">
+                      v
+                      {typeof selectedTemplate.currentVersionId === "object"
+                        ? selectedTemplate.currentVersionId?.version
+                        : 1}{" "}
+                      · {getMappedFieldsCount(selectedTemplate)}{" "}
+                      {getMappedFieldsCount(selectedTemplate) === 1
+                        ? "field"
+                        : "fields"}{" "}
+                      mapped
+                    </p>
                   </div>
                 </div>
 
@@ -525,20 +512,10 @@ export function NewBatchForm({ initialTemplateId }: NewBatchFormProps = {}) {
                             />
                             <span className="truncate">{timestampStr}</span>
                           </p>
-                          <div className="flex items-center gap-1.5 mt-2 flex-wrap">
-                            <Badge
-                              variant="primary"
-                              size="sm"
-                              shape="pill"
-                              mono
-                            >
-                              v{ver}
-                            </Badge>
-                            <Badge variant="success" size="sm" shape="pill">
-                              {fieldCount}{" "}
-                              {fieldCount === 1 ? "field" : "fields"} mapped
-                            </Badge>
-                          </div>
+                          <p className="text-[11px] text-slate-500 mt-1 font-medium">
+                            v{ver} · {fieldCount}{" "}
+                            {fieldCount === 1 ? "field" : "fields"} mapped
+                          </p>
                         </div>
                       </div>
                     </div>
