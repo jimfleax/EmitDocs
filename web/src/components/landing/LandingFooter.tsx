@@ -13,6 +13,7 @@ import {
   XLogo,
   EnvelopeSimple,
   Globe,
+  Heart,
 } from "@phosphor-icons/react";
 import { CONTACT_MAILTO } from "@/lib/contact";
 
@@ -24,14 +25,14 @@ const CURRENT_YEAR = new Date().getFullYear();
  */
 export function LandingFooter() {
   return (
-    <footer className="bg-white border-t border-slate-200/90 pt-16 pb-12 text-slate-600 text-xs sm:text-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <footer className="bg-white border-t border-slate-200/90 pt-12 sm:pt-14 pb-8 sm:pb-10 text-slate-600 text-xs sm:text-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         {/* Main 3-Section Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Brand Column (Span 5) */}
           <div className="lg:col-span-5 space-y-4">
             <Link to="/" className="inline-flex items-center gap-2.5 group">
-              <div className="p-1.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs flex-none group-hover:scale-105 transition-transform">
+              <div className="p-1.5 rounded-xl bg-white border border-slate-200/90 shadow-sm flex-none group-hover:scale-105 transition-transform">
                 <img
                   src="/favicon.svg"
                   alt="EmitDocs"
@@ -44,9 +45,9 @@ export function LandingFooter() {
             </Link>
 
             <p className="text-slate-500 text-xs sm:text-sm leading-relaxed max-w-sm">
-              Turn existing PDF templates and spreadsheet data into thousands of
-              personalized, review-ready documents at scale. Review every draft,
-              spot clipping before generation, and export with confidence.
+              Turn any PDF design and spreadsheet into thousands of personalized
+              documents in minutes. Preview every draft, catch long names before
+              they get cut off, and export with confidence.
             </p>
 
             {/* System Status Indicator */}
@@ -63,7 +64,7 @@ export function LandingFooter() {
           {/* Consolidated Navigation Column (Span 3) */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-              Platform Navigation
+              Explore
             </h4>
             <ul className="space-y-2.5 text-xs font-medium">
               <li>
@@ -71,7 +72,7 @@ export function LandingFooter() {
                   href="#features"
                   className="hover:text-blue-600 transition-colors"
                 >
-                  Platform Features
+                  Features
                 </a>
               </li>
               <li>
@@ -87,7 +88,7 @@ export function LandingFooter() {
                   href="#trust"
                   className="hover:text-blue-600 transition-colors"
                 >
-                  Architecture &amp; Trust
+                  Privacy &amp; Trust
                 </a>
               </li>
               <li>
@@ -95,7 +96,7 @@ export function LandingFooter() {
                   to="/privacy"
                   className="hover:text-blue-600 transition-colors"
                 >
-                  Privacy Policy (Zero Model Training)
+                  Privacy Policy
                 </Link>
               </li>
               <li>
@@ -111,7 +112,7 @@ export function LandingFooter() {
                   href={CONTACT_MAILTO.security}
                   className="hover:text-blue-600 transition-colors"
                 >
-                  Security &amp; Compliance Disclosures
+                  Security Contact
                 </a>
               </li>
             </ul>
@@ -119,12 +120,12 @@ export function LandingFooter() {
 
           {/* Creator & Developer Branding Section (Span 4) */}
           <div className="lg:col-span-4">
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 shadow-2xs space-y-3.5">
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 shadow-sm space-y-3.5">
               <div className="flex items-center gap-3">
                 <img
                   src="/branding/jimfleax.png"
                   alt="Reetabrata Bhandari (Jim Fleax)"
-                  className="w-12 h-12 rounded-xl border border-slate-200/90 shadow-2xs object-cover flex-none"
+                  className="w-12 h-12 rounded-xl border border-slate-200/90 shadow-sm object-cover flex-none"
                 />
                 <div className="min-w-0">
                   <h4 className="font-bold text-sm text-slate-900 leading-tight">
@@ -137,9 +138,8 @@ export function LandingFooter() {
               </div>
 
               <p className="text-xs text-slate-600 leading-relaxed">
-                Creator of EmitDocs. Focused on building high-precision document
-                engines, responsive web systems, and production web
-                applications.
+                Creator of EmitDocs. Building fast, thoughtful tools that turn
+                tedious document work into simple, reliable workflows.
               </p>
 
               <div className="pt-1 flex flex-wrap items-center gap-2">
@@ -147,7 +147,7 @@ export function LandingFooter() {
                   href="https://jimfleax.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-2xs transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition-colors"
                 >
                   <Globe size={14} weight="bold" />
                   <span>jimfleax.in</span>
@@ -218,16 +218,14 @@ export function LandingFooter() {
               Support
             </a>
             <span className="text-slate-300">·</span>
-            <span className="text-slate-500">
-              Crafted by{" "}
-              <a
-                href="https://jimfleax.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-blue-600 font-medium"
-              >
-                Jim Fleax
-              </a>
+            <span className="inline-flex items-center gap-1 text-slate-500">
+              Built with{" "}
+              <Heart
+                size={13}
+                weight="fill"
+                className="text-rose-500 animate-pulse"
+                aria-label="love"
+              />
             </span>
           </div>
         </div>

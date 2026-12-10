@@ -26,8 +26,8 @@ export const Route = createFileRoute("/")({
 /**
  * @component IndexPage
  * @description Principal landing page showcasing EmitDocs's bulk document automation engine,
- * interactive workflow canvas, features bento grid, and technical verification benchmarks.
- * @state Static landing view; child sections manage localized canvas animations and interactive state.
+ * core capabilities, 3-step issuance workflow, and technical verification benchmarks.
+ * @state Static landing view with auth-aware CTA routing.
  * @api Public marketing presentation with no direct backend API dependencies.
  * @returns {JSX.Element} Landing page.
  */
@@ -39,7 +39,7 @@ function IndexPage() {
 
       {/* 2. Main Content Canvas */}
       <main className="flex-1 w-full">
-        {/* Hero Section with Interactive Workflow Canvas */}
+        {/* 100vh Hero Section */}
         <HeroSection />
 
         {/* Core Features Bento Grid */}

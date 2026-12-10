@@ -1,11 +1,12 @@
 /**
  * @file LandingBottomCta.tsx
  * @description High-contrast bottom call-to-action banner styled in EmitDocs's signature deep sapphire-navy canvas.
- * @architecture Deep navy container matching AppShell with ambient radial glows and Google OAuth entry point.
+ * @architecture Deep navy container matching AppShell with dot-grid texture, ambient radial glows, and Motion viewport reveal.
  * @agent_note Displays dynamic CTA buttons depending on whether a user session is active.
  */
 
 import { Link } from "@tanstack/react-router";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   ShieldCheck,
@@ -21,12 +22,25 @@ import { Button } from "@/components/ui/button";
  */
 export function LandingBottomCta() {
   const { data: session } = authClient.useSession();
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-16 sm:py-24 relative overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-3xl lg:rounded-[32px] bg-[rgb(16_60_133)] text-white p-8 sm:p-14 lg:p-20 overflow-hidden shadow-[0_25px_60px_-15px_rgba(16,60,133,0.4)] border border-white/20">
-          {/* Ambient Glow Flares */}
+        <motion.div
+          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
+          whileInView={
+            prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
+          }
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="relative rounded-3xl bg-[rgb(16_60_133)] text-white p-8 sm:p-12 lg:p-14 overflow-hidden shadow-[0_20px_50px_-15px_rgba(16,60,133,0.35)] border border-white/20"
+        >
+          {/* Subtle Dot Grid & Ambient Glow Flares */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-dot-grid-dark opacity-70"
+          />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-32 -left-32 w-96 h-96 rounded-full bg-blue-400/25 blur-3xl"
@@ -36,17 +50,19 @@ export function LandingBottomCta() {
             className="pointer-events-none absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-indigo-400/25 blur-3xl"
           />
 
-          <div className="relative z-10 max-w-3xl mx-auto text-center space-y-8">
+          <div className="relative z-10 max-w-2xl mx-auto text-center space-y-6">
             {/* Headline & Pitch */}
-            <div className="space-y-4">
-              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                One template. Every recipient. <br />
-                <span className="text-blue-200">Ready to go.</span>
+            <div className="space-y-3">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                Stop formatting documents by hand. <br />
+                <span className="text-blue-200">
+                  Ship your next batch in minutes.
+                </span>
               </h2>
-              <p className="text-base sm:text-lg text-blue-100/80 max-w-xl mx-auto leading-relaxed">
-                Connect your existing PDF template, upload your spreadsheet, and
-                generate high-fidelity, verified documents with zero manual
-                busywork.
+              <p className="text-sm sm:text-base lg:text-lg text-blue-100/80 max-w-xl mx-auto leading-relaxed">
+                Bring your PDF design, upload your spreadsheet, and generate
+                hundreds of personalized documents in minutes—with zero manual
+                copy-pasting.
               </p>
             </div>
 
@@ -58,10 +74,14 @@ export function LandingBottomCta() {
                   size="lg"
                   className="w-full sm:w-auto h-12 px-8 rounded-2xl bg-white hover:bg-slate-100 text-blue-900 font-bold text-sm shadow-lg transition-all active:scale-[0.98]"
                 >
-                  <Link to="/app" className="flex items-center gap-2">
+                  <Link to="/app" className="flex items-center gap-2 group">
                     <House size={18} weight="bold" />
                     <span>Go to Your Dashboard</span>
-                    <ArrowRight size={16} weight="bold" />
+                    <ArrowRight
+                      size={16}
+                      weight="bold"
+                      className="transition-transform duration-200 group-hover:translate-x-0.5"
+                    />
                   </Link>
                 </Button>
               ) : (
@@ -71,9 +91,16 @@ export function LandingBottomCta() {
                     size="lg"
                     className="w-full sm:w-auto h-12 px-8 rounded-2xl bg-white hover:bg-slate-100 text-blue-900 font-bold text-sm shadow-lg transition-all active:scale-[0.98]"
                   >
-                    <Link to="/sign-in" className="flex items-center gap-2">
-                      <span>Get Started with Google</span>
-                      <ArrowRight size={16} weight="bold" />
+                    <Link
+                      to="/sign-in"
+                      className="flex items-center gap-2 group"
+                    >
+                      <span>Get Started Free with Google</span>
+                      <ArrowRight
+                        size={16}
+                        weight="bold"
+                        className="transition-transform duration-200 group-hover:translate-x-0.5"
+                      />
                     </Link>
                   </Button>
                   <Button
@@ -103,7 +130,7 @@ export function LandingBottomCta() {
                   weight="fill"
                   className="text-blue-300"
                 />
-                <span>Zero AI model training</span>
+                <span>Never used to train AI</span>
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle
@@ -111,11 +138,11 @@ export function LandingBottomCta() {
                   weight="fill"
                   className="text-blue-300"
                 />
-                <span>Automated 24h/7d/30d retention purge</span>
+                <span>Auto-deletes in 24h, 7d, or 30d</span>
               </span>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

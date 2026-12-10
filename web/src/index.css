@@ -87,6 +87,22 @@
 }
 
 @layer utilities {
+  .bg-dot-grid {
+    background-image: radial-gradient(
+      rgba(148, 163, 184, 0.32) 1px,
+      transparent 1px
+    );
+    background-size: 20px 20px;
+  }
+
+  .bg-dot-grid-dark {
+    background-image: radial-gradient(
+      rgba(147, 197, 253, 0.16) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
   .custom-scrollbar {
     scrollbar-width: thin;
     scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
@@ -104,5 +120,63 @@
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
     background-color: rgba(100, 116, 139, 0.55);
+  }
+}
+
+@keyframes emitdocs-dash-flow {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes emitdocs-soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes emitdocs-ring-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.45;
+  }
+  70%,
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-emitdocs-dash {
+  animation: emitdocs-dash-flow 2.4s linear infinite;
+}
+
+.animate-emitdocs-dash-slow {
+  animation: emitdocs-dash-flow 4.5s linear infinite;
+}
+
+.animate-emitdocs-pulse {
+  animation: emitdocs-soft-pulse 3s ease-in-out infinite;
+}
+
+.animate-emitdocs-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: emitdocs-ring-pulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-emitdocs-dash,
+  .animate-emitdocs-dash-slow,
+  .animate-emitdocs-pulse,
+  .animate-emitdocs-ring {
+    animation: none;
   }
 }
