@@ -7,6 +7,7 @@
 
 import { useEffect, useState, useMemo } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Plus,
   FileText,
@@ -22,7 +23,6 @@ import {
   CircleNotch,
 } from "@phosphor-icons/react";
 import { authClient } from "@/lib/auth-client";
-import { Badge } from "@/components/ui/Badge";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { EmptyState } from "@/components/ui/EmptyState";
 import {
@@ -212,6 +212,7 @@ function formatDateTime(): string {
 function AppIndexRoute() {
   const navigate = useNavigate();
   const { data: session } = authClient.useSession();
+  const prefersReducedMotion = useReducedMotion();
   const firstName = session?.user?.name
     ? session.user.name.trim().split(" ")[0]
     : "there";
@@ -450,11 +451,6 @@ function AppIndexRoute() {
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Batches Processed
                 </span>
-                {batches.length > 0 && (
-                  <Badge variant="neutral" size="sm" shape="pill">
-                    {batches.length}
-                  </Badge>
-                )}
               </div>
               <Link
                 to="/app/batches/new"
@@ -607,11 +603,6 @@ function AppIndexRoute() {
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Templates
                 </span>
-                {templates.length > 0 && (
-                  <Badge variant="neutral" size="sm" shape="pill">
-                    {templates.length}
-                  </Badge>
-                )}
               </div>
               <Link
                 to="/app/templates/new"
@@ -789,7 +780,7 @@ function AppIndexRoute() {
                 <div className="w-7 h-7 rounded-lg bg-amber-100/70 text-amber-600 flex items-center justify-center">
                   <PaperPlaneTilt size={16} weight="duotone" />
                 </div>
-                <span className="text-[10px] font-semibold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-medium text-slate-400">
                   Soon
                 </span>
               </div>
@@ -855,9 +846,6 @@ function AppIndexRoute() {
                 )}
               </p>
             </div>
-            <span className="text-[11px] font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100/70 shrink-0">
-              1 Month
-            </span>
           </div>
 
           {loadingActivity && effectiveActivity.length === 0 ? (
@@ -887,11 +875,21 @@ function AppIndexRoute() {
                     className="flex-1 flex items-end justify-center h-full group cursor-pointer relative"
                     title={`${bar.fullDate}: ${bar.docs.toLocaleString()} docs (${bar.batches} batches)`}
                   >
-                    <div
+                    <motion.div
+                      initial={
+                        prefersReducedMotion ? false : { scaleY: 0, opacity: 0.4 }
+                      }
+                      animate={{ scaleY: 1, opacity: 1 }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.35,
+                        delay: prefersReducedMotion ? 0 : i * 0.008,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                       style={{
                         height: `${bar.docs > 0 ? bar.height : bar.batches > 0 ? 8 : 4}%`,
+                        transformOrigin: "bottom",
                       }}
-                      className={`w-full max-w-[6px] sm:max-w-[7px] rounded-t-xs transition-all duration-200 ${
+                      className={`w-full max-w-[6px] sm:max-w-[7px] rounded-t-xs transition-colors duration-200 ${
                         bar.isHighlight
                           ? "bg-blue-600 group-hover:bg-blue-700 shadow-xs ring-1 ring-blue-300"
                           : bar.docs > 0
@@ -947,72 +945,97 @@ function AppIndexRoute() {
       </div>
 
       {/* Accessible Delete Confirmation Modal */}
-      {deleteTargetBatch && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-150"
-        >
-          <div className="w-full max-w-md bg-white rounded-2xl p-6 shadow-2xl border border-slate-200 space-y-4 scale-in-95 duration-150">
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 shadow-2xs">
-                <Trash size={20} weight="bold" />
+      <AnimatePresence>
+        {deleteTargetBatch && (
+          <motion.div
+            key="dashboard-delete-batch-modal"
+            role="dialog"
+            aria-modal="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs"
+          >
+            <motion.div
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.96, y: 6 }
+              }
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 1, scale: 1, y: 0 }
+              }
+              exit={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.96, y: 4 }
+              }
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full max-w-md bg-white rounded-2xl p-6 shadow-2xl border border-slate-200 space-y-4"
+            >
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 shadow-2xs">
+                  <Trash size={20} weight="bold" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-base font-bold text-slate-900">
+                    Delete Batch
+                  </h3>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    Are you sure you want to delete{" "}
+                    <span className="font-semibold text-slate-800">
+                      "{deleteTargetBatch.name}"
+                    </span>
+                    ?
+                  </p>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    This will permanently remove the batch and all of its
+                    associated draft rows (
+                    <span className="font-medium text-slate-700">
+                      {(
+                        deleteTargetBatch.validRows ||
+                        deleteTargetBatch.totalRows ||
+                        0
+                      ).toLocaleString()}{" "}
+                      documents
+                    </span>
+                    ). This action cannot be undone.
+                  </p>
+                </div>
               </div>
-              <div className="space-y-1">
-                <h3 className="text-base font-bold text-slate-900">
-                  Delete Batch
-                </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  Are you sure you want to delete{" "}
-                  <span className="font-semibold text-slate-800">
-                    "{deleteTargetBatch.name}"
-                  </span>
-                  ?
-                </p>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  This will permanently remove the batch and all of its
-                  associated draft rows (
-                  <span className="font-medium text-slate-700">
-                    {(
-                      deleteTargetBatch.validRows ||
-                      deleteTargetBatch.totalRows ||
-                      0
-                    ).toLocaleString()}{" "}
-                    documents
-                  </span>
-                  ). This action cannot be undone.
-                </p>
-              </div>
-            </div>
 
-            <div className="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
-              <button
-                type="button"
-                onClick={() => setDeleteTargetBatch(null)}
-                disabled={isDeletingBatch}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer disabled:opacity-50 select-none"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={() => confirmDeleteBatch(deleteTargetBatch._id)}
-                disabled={isDeletingBatch}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow-xs transition-colors cursor-pointer disabled:opacity-50 select-none"
-              >
-                {isDeletingBatch ? (
-                  <>
-                    <CircleNotch size={14} className="animate-spin" />
-                    <span>Deleting...</span>
-                  </>
-                ) : (
-                  <span>Delete Batch</span>
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => setDeleteTargetBatch(null)}
+                  disabled={isDeletingBatch}
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer disabled:opacity-50 select-none"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => confirmDeleteBatch(deleteTargetBatch._id)}
+                  disabled={isDeletingBatch}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow-xs transition-colors cursor-pointer disabled:opacity-50 select-none"
+                >
+                  {isDeletingBatch ? (
+                    <>
+                      <CircleNotch size={14} className="animate-spin" />
+                      <span>Deleting...</span>
+                    </>
+                  ) : (
+                    <span>Delete Batch</span>
+                  )}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

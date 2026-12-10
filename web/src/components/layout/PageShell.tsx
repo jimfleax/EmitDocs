@@ -7,6 +7,7 @@
 
 import React from "react";
 import { Link } from "@tanstack/react-router";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft } from "@phosphor-icons/react";
 import { DefaultPageSkeleton } from "@/components/skeletons/DefaultPageSkeleton";
 import { cn } from "@/lib/utils";
@@ -136,7 +137,29 @@ export function PageShell({
           contentClassName,
         )}
       >
-        {isLoading ? skeleton ? skeleton : <DefaultPageSkeleton /> : children}
+        <AnimatePresence mode="wait" initial={false}>
+          {isLoading ? (
+            <motion.div
+              key="page-skeleton"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.14 }}
+            >
+              {skeleton ? skeleton : <DefaultPageSkeleton />}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="page-content"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+            >
+              {children}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

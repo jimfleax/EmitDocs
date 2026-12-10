@@ -7,6 +7,7 @@
 
 import { useEffect } from "react";
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { motion, useReducedMotion } from "motion/react";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { Balatro } from "@/components/ui/Balatro";
 import { toast } from "@/components/ui/toast";
@@ -44,6 +45,7 @@ const CURRENT_YEAR = new Date().getFullYear();
  */
 function SignIn() {
   const { error } = Route.useSearch();
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (error) {
@@ -75,7 +77,16 @@ function SignIn() {
         </div>
 
         {/* Center: Sign-in Card */}
-        <div className="w-full max-w-sm mx-auto my-auto py-12">
+        <motion.div
+          initial={
+            prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }
+          }
+          animate={
+            prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
+          }
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full max-w-sm mx-auto my-auto py-12"
+        >
           <div className="space-y-2.5 mb-8 text-left">
             <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
               Welcome back
@@ -109,7 +120,7 @@ function SignIn() {
               .
             </p>
           </div>
-        </div>
+        </motion.div>
 
         {/* Footer info */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">

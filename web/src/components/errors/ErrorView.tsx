@@ -7,6 +7,7 @@
 
 import { useState, useEffect } from "react";
 import { Link, useRouter, useLocation } from "@tanstack/react-router";
+import { motion, useReducedMotion } from "motion/react";
 import {
   House,
   ArrowLeft,
@@ -59,6 +60,7 @@ export function ErrorView({
   requestId,
 }: ErrorViewProps) {
   const router = useRouter();
+  const prefersReducedMotion = useReducedMotion();
   let locationPath = "";
   try {
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -188,7 +190,12 @@ export function ErrorView({
   // Embedded Layout (Clean solid card inside AppShell's workspace - NO separate header)
   if (effectiveVariant === "embedded") {
     return (
-      <div className="w-full max-w-2xl mx-auto my-6 p-8 sm:p-12 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex flex-col items-center text-center">
+      <motion.div
+        initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+        animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full max-w-2xl mx-auto my-6 p-8 sm:p-12 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex flex-col items-center text-center"
+      >
         {/* Solid Icon (No tag bubbles) */}
         <div
           className={`w-16 h-16 rounded-2xl flex items-center justify-center ${currentConfig.iconBg}`}
@@ -323,7 +330,7 @@ export function ErrorView({
             </details>
           </div>
         )}
-      </div>
+      </motion.div>
     );
   }
 
@@ -348,7 +355,16 @@ export function ErrorView({
 
       {/* Center: Full-White Solid Error Card (No Tag Bubbles) */}
       <main className="w-full max-w-xl mx-auto my-auto py-8">
-        <div className="p-8 sm:p-12 rounded-[28px] bg-white border border-slate-200/80 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.08)] text-slate-900 flex flex-col items-center text-center">
+        <motion.div
+          initial={
+            prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }
+          }
+          animate={
+            prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
+          }
+          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          className="p-8 sm:p-12 rounded-[28px] bg-white border border-slate-200/80 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.08)] text-slate-900 flex flex-col items-center text-center"
+        >
           {/* Solid Blue/Theme Icon Badge (No tag bubbles) */}
           <div className="mb-2 flex items-center justify-center">
             <div
@@ -489,7 +505,7 @@ export function ErrorView({
               </details>
             </div>
           )}
-        </div>
+        </motion.div>
       </main>
 
       {/* Footer Info */}

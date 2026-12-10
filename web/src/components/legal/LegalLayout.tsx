@@ -7,6 +7,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
+import { motion, useReducedMotion } from "motion/react";
 import {
   Printer,
   ArrowRight,
@@ -14,7 +15,6 @@ import {
   MagnifyingGlass,
   EnvelopeSimple,
   ShieldCheck,
-  FileText,
   Scales,
   X,
 } from "@phosphor-icons/react";
@@ -57,6 +57,7 @@ export function LegalLayout({
   children,
 }: LegalLayoutProps) {
   const { data: session } = authClient.useSession();
+  const prefersReducedMotion = useReducedMotion();
   const [searchQuery, setSearchQuery] = useState("");
   const [activeSectionId, setActiveSectionId] = useState<string>(
     sections[0]?.id || "",
@@ -142,31 +143,55 @@ export function LegalLayout({
           <nav className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/60 text-xs font-semibold">
             <Link
               to="/terms"
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all ${
+              className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors ${
                 activeDoc === "terms"
-                  ? "bg-white text-blue-600 shadow-xs"
+                  ? "text-blue-600"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
+              {activeDoc === "terms" && (
+                <motion.span
+                  layoutId="legal-doc-tab-pill"
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { type: "spring", stiffness: 420, damping: 32 }
+                  }
+                  className="absolute inset-0 rounded-lg bg-white shadow-xs"
+                />
+              )}
               <Scales
                 size={15}
                 weight={activeDoc === "terms" ? "bold" : "regular"}
+                className="relative z-10"
               />
-              <span>Terms of Service</span>
+              <span className="relative z-10">Terms of Service</span>
             </Link>
             <Link
               to="/privacy"
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all ${
+              className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors ${
                 activeDoc === "privacy"
-                  ? "bg-white text-blue-600 shadow-xs"
+                  ? "text-blue-600"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
+              {activeDoc === "privacy" && (
+                <motion.span
+                  layoutId="legal-doc-tab-pill"
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { type: "spring", stiffness: 420, damping: 32 }
+                  }
+                  className="absolute inset-0 rounded-lg bg-white shadow-xs"
+                />
+              )}
               <ShieldCheck
                 size={15}
                 weight={activeDoc === "privacy" ? "bold" : "regular"}
+                className="relative z-10"
               />
-              <span>Privacy Policy</span>
+              <span className="relative z-10">Privacy Policy</span>
             </Link>
           </nav>
 
@@ -256,22 +281,36 @@ export function LegalLayout({
               </div>
 
               {/* Navigation List */}
-              <nav className="max-h-[calc(100vh-22rem)] overflow-y-auto space-y-1 pr-1 text-xs font-medium scrollbar-thin">
+              <motion.nav
+                layoutScroll
+                className="max-h-[calc(100vh-22rem)] overflow-y-auto space-y-1 pr-1 text-xs font-medium scrollbar-thin"
+              >
                 {filteredSections.map((sec) => {
                   const isActive = activeSectionId === sec.id;
                   return (
                     <a
                       key={sec.id}
                       href={`#${sec.id}`}
-                      className={`group flex items-start gap-2 px-2.5 py-1.5 rounded-lg transition-all ${
+                      className={`relative group flex items-start gap-2 px-2.5 py-1.5 rounded-lg transition-colors ${
                         isActive
-                          ? "bg-blue-50 text-blue-700 font-semibold"
+                          ? "text-blue-700 font-semibold"
                           : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                       }`}
                     >
+                      {isActive && (
+                        <motion.span
+                          layoutId="legal-toc-active-pill"
+                          transition={
+                            prefersReducedMotion
+                              ? { duration: 0 }
+                              : { type: "spring", stiffness: 420, damping: 34 }
+                          }
+                          className="absolute inset-0 rounded-lg bg-blue-50 -z-0"
+                        />
+                      )}
                       {sec.number && (
                         <span
-                          className={`font-mono text-[11px] shrink-0 ${
+                          className={`relative z-10 font-mono text-[11px] shrink-0 ${
                             isActive
                               ? "text-blue-600 font-bold"
                               : "text-slate-400"
@@ -280,7 +319,9 @@ export function LegalLayout({
                           {sec.number}.
                         </span>
                       )}
-                      <span className="line-clamp-1">{sec.title}</span>
+                      <span className="relative z-10 line-clamp-1">
+                        {sec.title}
+                      </span>
                     </a>
                   );
                 })}
@@ -289,7 +330,7 @@ export function LegalLayout({
                     No sections found.
                   </p>
                 )}
-              </nav>
+              </motion.nav>
 
               {/* Direct Support Inquiries */}
               <div className="pt-3 border-t border-slate-100 text-xs space-y-2">
@@ -315,12 +356,9 @@ export function LegalLayout({
           <main className="print-full col-span-12 lg:col-span-8 xl:col-span-9 bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-10 lg:p-12">
             {/* Document Header Banner */}
             <div className="pb-8 mb-8 border-b border-slate-100">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-4 border border-slate-200/60">
-                <FileText size={14} weight="bold" className="text-blue-600" />
-                <span>EmitDocs Official Policy</span>
-                <span className="text-slate-300">·</span>
-                <span className="font-mono text-slate-500">{version}</span>
-              </div>
+              <p className="text-xs font-mono text-slate-500 mb-2">
+                {version}
+              </p>
 
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
                 {title}

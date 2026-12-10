@@ -7,6 +7,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PublicClaimLayout } from "@/components/claim/PublicClaimLayout";
 import { PublicClaimCredentialForm } from "@/components/claim/PublicClaimCredentialForm";
 import { GenericClaimFailure } from "@/components/claim/GenericClaimFailure";
@@ -35,6 +36,7 @@ export const Route = createFileRoute("/claim/$publicSlug")({
  */
 function ParticipantClaimRoute() {
   const { publicSlug } = Route.useParams();
+  const prefersReducedMotion = useReducedMotion();
 
   const [isLoading, setIsLoading] = useState(true);
   const [portalMeta, setPortalMeta] = useState<any>(null);
@@ -317,63 +319,120 @@ function ParticipantClaimRoute() {
       }
       maxWidth={session?.valid ? "2xl" : "xl"}
     >
-      {isSynthesizing ? (
-        <div className="p-8 sm:p-10 rounded-2xl bg-slate-50/70 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-center space-y-3.5">
-          <div className="flex justify-center">
-            <Spinner size="lg" />
-          </div>
-          <div className="space-y-1">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-              Generating Your Certificate
-            </h3>
-            <p className="text-xs text-blue-600 dark:text-blue-400">
-              {synthesisStatus}
-            </p>
-          </div>
-        </div>
-      ) : session?.valid ? (
-        <div className="space-y-6">
-          <ClaimSuccessSummary
-            eventLabel={portalMeta?.label || "Event"}
-            recipientName={session.recipientName || "Participant"}
-            expiresAt={portalMeta?.expiresAt}
-          />
-          <CertificatePreviewPanel
-            pdfBytes={generatedPdfBytes || undefined}
-            pdfUrl={generatedPdfUrl || serverDownloadUrl || undefined}
-            recipientName={session.recipientName}
-          />
-          <SecureDownloadButton
-            onDownload={handleDownload}
-            disabled={!generatedPdfUrl && !serverDownloadUrl}
-          />
-        </div>
-      ) : (
-        <div className="space-y-4">
-          {hasError && (
-            <GenericClaimFailure
-              requestId={errorRequestId || undefined}
-              message={errorMessage || undefined}
-              onRetry={() => {
-                setHasError(false);
-                setErrorMessage(null);
-                if (!portalMeta) {
-                  void loadPortal();
-                }
-              }}
+      <AnimatePresence mode="wait">
+        {isSynthesizing ? (
+          <motion.div
+            key="synthesizing"
+            initial={
+              prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }
+            }
+            animate={
+              prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
+            }
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.18 }}
+            className="p-8 sm:p-10 rounded-2xl bg-slate-50/70 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-center space-y-3.5"
+          >
+            <div className="flex justify-center">
+              <Spinner size="lg" />
+            </div>
+            <div className="space-y-1">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                Generating Your Certificate
+              </h3>
+              <p className="text-xs text-blue-600 dark:text-blue-400">
+                {synthesisStatus}
+              </p>
+            </div>
+          </motion.div>
+        ) : session?.valid ? (
+          <motion.div
+            key="verified"
+            initial={
+              prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }
+            }
+            animate={
+              prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
+            }
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="space-y-6"
+          >
+            <ClaimSuccessSummary
+              eventLabel={portalMeta?.label || "Event"}
+              recipientName={session.recipientName || "Participant"}
+              expiresAt={portalMeta?.expiresAt}
             />
-          )}
+            <CertificatePreviewPanel
+              pdfBytes={generatedPdfBytes || undefined}
+              pdfUrl={generatedPdfUrl || serverDownloadUrl || undefined}
+              recipientName={session.recipientName}
+            />
+            <SecureDownloadButton
+              onDownload={handleDownload}
+              disabled={!generatedPdfUrl && !serverDownloadUrl}
+            />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="credential-form"
+            initial={
+              prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }
+            }
+            animate={
+              prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
+            }
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.18 }}
+            className="space-y-4"
+          >
+            <AnimatePresence initial={false}>
+              {hasError && (
+                <motion.div
+                  key="claim-error"
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: -4 }
+                  }
+                  animate={
+                    prefersReducedMotion
+                      ? { opacity: 1 }
+                      : { opacity: 1, y: 0 }
+                  }
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: -4 }
+                  }
+                  transition={{ duration: 0.16 }}
+                >
+                  <GenericClaimFailure
+                    requestId={errorRequestId || undefined}
+                    message={errorMessage || undefined}
+                    onRetry={() => {
+                      setHasError(false);
+                      setErrorMessage(null);
+                      if (!portalMeta) {
+                        void loadPortal();
+                      }
+                    }}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-          <PublicClaimCredentialForm
-            credentialMode={portalMeta?.credentialMode || "generated_token"}
-            primaryFieldLabel={portalMeta?.primaryFieldLabel}
-            secondaryFieldLabel={portalMeta?.secondaryFieldLabel}
-            requiresTurnstile={requiresTurnstile}
-            turnstileSiteKey={configuredTurnstileSiteKey}
-            onSubmit={handleClaim}
-          />
-        </div>
-      )}
+            <PublicClaimCredentialForm
+              credentialMode={portalMeta?.credentialMode || "generated_token"}
+              primaryFieldLabel={portalMeta?.primaryFieldLabel}
+              secondaryFieldLabel={portalMeta?.secondaryFieldLabel}
+              requiresTurnstile={requiresTurnstile}
+              turnstileSiteKey={configuredTurnstileSiteKey}
+              onSubmit={handleClaim}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </PublicClaimLayout>
   );
 }

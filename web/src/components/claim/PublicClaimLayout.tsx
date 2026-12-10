@@ -5,6 +5,8 @@
  * @agent_note Mobile-first responsive wrapper with centered brand identity and footer security badges.
  */
 
+import { motion, useReducedMotion } from "motion/react";
+
 export interface PublicClaimLayoutProps {
   children: React.ReactNode;
   title?: string;
@@ -27,6 +29,7 @@ export function PublicClaimLayout({
   subtitle,
   maxWidth = "xl",
 }: PublicClaimLayoutProps) {
+  const prefersReducedMotion = useReducedMotion();
   const maxWidthClass =
     maxWidth === "3xl"
       ? "max-w-3xl"
@@ -65,8 +68,18 @@ export function PublicClaimLayout({
       </header>
 
       {/* Main Content */}
-      <main className={`${maxWidthClass} w-full mx-auto z-10 my-auto`}>
-        <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-black/40 p-6 sm:p-8 space-y-6">
+      <motion.main
+        layout={!prefersReducedMotion}
+        initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+        animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        className={`${maxWidthClass} w-full mx-auto z-10 my-auto`}
+      >
+        <motion.div
+          layout={!prefersReducedMotion}
+          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-black/40 p-6 sm:p-8 space-y-6"
+        >
           {title && (
             <div className="text-center space-y-1.5">
               <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
@@ -81,8 +94,8 @@ export function PublicClaimLayout({
           )}
 
           {children}
-        </div>
-      </main>
+        </motion.div>
+      </motion.main>
 
       {/* Footer */}
       <footer

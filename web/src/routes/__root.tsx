@@ -12,6 +12,7 @@ import {
 } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/router-devtools";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { MotionConfig } from "motion/react";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppShell } from "@/components/layout/AppShell";
@@ -37,14 +38,16 @@ function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   return (
-    <ToastProvider>
-      <TooltipProvider delayDuration={150}>
-        <Outlet />
-        <UpdateBanner />
-        <SpeedInsights route={pathname} />
-        {import.meta.env.DEV && <TanStackRouterDevtools />}
-      </TooltipProvider>
-    </ToastProvider>
+    <MotionConfig reducedMotion="user">
+      <ToastProvider>
+        <TooltipProvider delayDuration={150}>
+          <Outlet />
+          <UpdateBanner />
+          <SpeedInsights route={pathname} />
+          {import.meta.env.DEV && <TanStackRouterDevtools />}
+        </TooltipProvider>
+      </ToastProvider>
+    </MotionConfig>
   );
 }
 
