@@ -134,7 +134,7 @@ describe("OAuth Redirect URI & Base URL Resolution", () => {
       process.env.VITE_API_BASE_URL = "https://custom-auth.example.com/api//";
       const allowed = getAllowedOrigins();
       assert.ok(
-        allowed.includes("https://custom-auth.example.com"),
+        new Set(allowed).has("https://custom-auth.example.com"),
         "Allowed origins should include resolved auth baseURL origin"
       );
     } finally {
@@ -145,7 +145,7 @@ describe("OAuth Redirect URI & Base URL Resolution", () => {
   it("always includes https://emitdocs.jimfleax.in in allowed origins", () => {
     const allowed = getAllowedOrigins();
     assert.ok(
-      allowed.includes("https://emitdocs.jimfleax.in"),
+      new Set(allowed).has("https://emitdocs.jimfleax.in"),
       "Allowed origins must include production custom domain emitdocs.jimfleax.in"
     );
   });
