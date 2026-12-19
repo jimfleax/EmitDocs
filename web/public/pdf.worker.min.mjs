@@ -37691,10 +37691,7 @@ class FileSpec {
     const t = pickPlatformItem(this.root);
     t &&
       "string" == typeof t &&
-      (e = stringToPDFString(t)
-        .replaceAll("\\\\", "\\")
-        .replaceAll("\\/", "/")
-        .replaceAll("\\", "/"));
+      (e = stringToPDFString(t).replaceAll(/\\{1,2}\/?/g, "/"));
     return shadow(this, "filename", e || "unnamed");
   }
   get content() {
