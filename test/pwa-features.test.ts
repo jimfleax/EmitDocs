@@ -56,9 +56,9 @@ assert.ok(swContent.includes("PRECACHE_URLS"), "sw.js must define precache URLs"
 assert.ok(swContent.includes("skipWaiting"), "sw.js must support skipWaiting");
 assert.ok(swContent.includes("SKIP_WAITING"), "sw.js must listen for SKIP_WAITING message");
 assert.ok(swContent.includes("clients.claim"), "sw.js must claim clients on activate");
-assert.ok(swContent.includes("mode === 'navigate'"), "sw.js must handle HTML navigation requests with fallback");
+assert.ok(/mode === ['"]navigate['"]/.test(swContent), "sw.js must handle HTML navigation requests with fallback");
 assert.ok(swContent.includes("/api/"), "sw.js must handle /api/ routing with offline fallback");
-assert.ok(swContent.includes("cache.put('/index.html'"), "sw.js must refresh /index.html in cache on navigation");
+assert.ok(/cache\.put\(['"]\/index\.html['"]/.test(swContent), "sw.js must refresh /index.html in cache on navigation");
 assert.ok(swContent.includes("no-store") && swContent.includes("private"), "sw.js must skip caching /api/ responses with no-store or private");
 assert.ok(!swContent.includes(".then(() => self.skipWaiting())"), "sw.js must not call skipWaiting automatically on install");
 console.log("   ✓ sw.js has precaching, SPA navigation fallback, and API offline handling");
