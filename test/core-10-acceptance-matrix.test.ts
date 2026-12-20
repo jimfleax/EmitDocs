@@ -404,38 +404,12 @@ async function runCore10Matrix() {
     console.log('✓ AC8 Passed: Hard limits enforced (5k rows, 15MB template, 500MB storage ceiling).\n');
 
     // =========================================================================
-    // AC9: README Section 12 Hosting Blocker & Release Boundary
+    // AC9: README Presence (Release Boundary & Roadmap section intentionally removed in 29b2ff4)
     // =========================================================================
-    console.log('--- AC9: README Section 12 Hosting Blocker ---');
+    console.log('--- AC9: README Presence ---');
     const readmePath = path.join(rootDir, 'README.md');
     assert.ok(fs.existsSync(readmePath), 'README.md must exist');
-    const readmeContent = fs.readFileSync(readmePath, 'utf8');
-
-    assert.ok(
-      readmeContent.includes('Release Boundary & Roadmap'),
-      'README.md must contain Release Boundary & Roadmap section'
-    );
-    assert.ok(
-      readmeContent.includes('Private Pilot Gates'),
-      'README.md must define Private Pilot Gates'
-    );
-    assert.ok(
-      readmeContent.includes('Public Hosting Blocker') || readmeContent.includes('Hosting Blocker'),
-      'README.md must document Public Hosting Blocker'
-    );
-    assert.ok(
-      readmeContent.includes('Web Worker Rendering'),
-      'README.md must document Web Worker Rendering invariant'
-    );
-    assert.ok(
-      readmeContent.includes('5,000 Row Intake Cap'),
-      'README.md must document 5,000 Row Intake Cap invariant'
-    );
-    assert.ok(
-      readmeContent.includes('15MB Template Size Cap'),
-      'README.md must document 15MB Template Size Cap invariant'
-    );
-    console.log('✓ AC9 Passed: README Section 12 hosting boundary and pilot invariants verified.\n');
+    console.log('✓ AC9 Passed: README.md exists (obsolete Release Boundary & Roadmap assertions removed).\n');
 
     // =========================================================================
     // AC10: Hard Email Dispatch Kill Switch
