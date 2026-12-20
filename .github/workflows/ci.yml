@@ -27,7 +27,7 @@ jobs:
       MONGODB_URI: mongodb://127.0.0.1:27017/emitdocs_ci
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install pnpm
         uses: pnpm/action-setup@v3
