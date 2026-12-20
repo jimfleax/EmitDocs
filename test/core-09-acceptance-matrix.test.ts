@@ -36,6 +36,7 @@ import {
 } from '../api/src/services/batch-approval.js';
 import { TemplateLifecycle } from '../api/src/services/template-lifecycle.js';
 import { deleteUserAccount } from '../api/src/services/account-deletion.js';
+import cloudinary from '../api/src/lib/cloudinary.js';
 
 /**
  * @desc Creates a mock Hono/controller request context for invoking controller endpoints in PRD-CORE-09 tests.
@@ -265,7 +266,18 @@ async function runCore09Matrix() {
     const tpl2 = await Template.create({ ownerId: testUserId, name: 'T2', cloudinaryPublicId: 'c2', sourceUrl: 'u2', status: 'active' });
     await Batch.create({ ownerId: testUserId, templateId: tpl2._id, templateVersionId: new mongoose.Types.ObjectId(), name: 'B2', status: 'draft' });
 
-    const delResult = await deleteUserAccount(testUserId);
+    const originalDeletePrefix = cloudinary.api.delete_resources_by_prefix;
+    const originalDeleteFolder = cloudinary.api.delete_folder;
+    let delResult;
+    try {
+      // Stub Cloudinary purge calls so CI (without CLOUDINARY_* credentials) verifies MongoDB cascade deterministically.
+      (cloudinary.api as any).delete_resources_by_prefix = async () => ({ deleted: {}, partial: false });
+      (cloudinary.api as any).delete_folder = async () => ({ deleted: [] });
+      delResult = await deleteUserAccount(testUserId);
+    } finally {
+      cloudinary.api.delete_resources_by_prefix = originalDeletePrefix;
+      cloudinary.api.delete_folder = originalDeleteFolder;
+    }
     assert.strictEqual(delResult.success, true);
 
     const remainingBatches = await Batch.countDocuments({ ownerId: testUserId });
