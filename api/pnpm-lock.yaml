@@ -27,8 +27,8 @@ importers:
         specifier: ^1.7.7
         version: 1.7.7(mongodb@7.10.1)
       cloudinary:
-        specifier: ^2.11.0
-        version: 2.11.0
+        specifier: ^2.12.0
+        version: 2.12.0
       dotenv:
         specifier: ^18.0.7
         version: 18.0.7
@@ -427,8 +427,8 @@ packages:
     resolution: {integrity: sha512-zFNJ0eg6BmjzPzZRrwJzh67B9BIRQglcfD9TLJen6hazs2OCBo8xzpRXhcAVhJF/L+7zUlyTgceVBszLqwiHOg==}
     engines: {node: '>=20.19.0'}
 
-  cloudinary@2.11.0:
-    resolution: {integrity: sha512-o2pAkDDqrzPFE/mn9GCfFjBIGQmPs++Ts6rtkFl4vY528DNHiMovKWjH16HBjeGa9iwI7eAad24aWN2emT0aww==}
+  cloudinary@2.12.0:
+    resolution: {integrity: sha512-YUPC+Ch0vi8nBr5/vpFb1DAh66j0nM4z3yCIY7sF8quESr46g+1CzwpW053IpCs6m+A1Vm1ac950U0AkDB0e1w==}
     engines: {node: '>=9'}
 
   debug@4.4.3:
@@ -837,7 +837,7 @@ snapshots:
 
   bson@7.4.0: {}
 
-  cloudinary@2.11.0:
+  cloudinary@2.12.0:
     dependencies:
       lodash: 4.18.1
 
