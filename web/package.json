@@ -29,7 +29,7 @@
     "client-zip": "^2.5.1",
     "motion": "^14.1.0",
     "ogl": "^1.0.11",
-    "papaparse": "^5.7.0",
+    "papaparse": "^5.7.1",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^4.10.38",
     "react": "^19.3.0",
